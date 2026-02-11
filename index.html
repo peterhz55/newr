@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>San Valentín para Aryam Neiel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ff6b9d, #ff8fab, #ffb3c6);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 800px;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .heart-decoration {
+            position: absolute;
+            font-size: 24px;
+            color: #ff4081;
+            opacity: 0.2;
+            z-index: 0;
+        }
+        
+        .heart-1 { top: 10%; left: 5%; }
+        .heart-2 { top: 15%; right: 7%; }
+        .heart-3 { bottom: 20%; left: 8%; }
+        .heart-4 { bottom: 10%; right: 10%; }
+        
+        h1 {
+            color: #d32f2f;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .message {
+            font-size: 1.3rem;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .name-display {
+            font-size: 2rem;
+            color: #ff4081;
+            margin-bottom: 15px;
+            font-weight: bold;
+            position: relative;
+            z-index: 1;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .question {
+            font-size: 1.8rem;
+            color: #ff4081;
+            margin: 30px 0;
+            font-weight: bold;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .btn {
+            padding: 18px 40px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            min-width: 150px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        #yesBtn {
+            background-color: #4CAF50;
+            color: white;
+            transform-origin: center;
+        }
+        
+        #yesBtn:hover {
+            background-color: #388E3C;
+            transform: scale(1.05);
+        }
+        
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+        }
+        
+        #noBtn:hover {
+            background-color: #d32f2f;
+            transform: scale(1.05);
+        }
+        
+        .response-message {
+            font-size: 1.5rem;
+            color: #ff4081;
+            margin-top: 30px;
+            min-height: 60px;
+            font-weight: bold;
+            position: relative;
+            z-index: 1;
+            padding: 10px;
+            border-radius: 10px;
+            background-color: rgba(255, 235, 238, 0.7);
+            display: none;
+        }
+        
+        .counter {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            color: #777;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .final-message {
+            font-size: 2rem;
+            color: #d32f2f;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: rgba(255, 235, 238, 0.9);
+            border-radius: 15px;
+            display: none;
+            animation: pulse 2s infinite;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .photo-container {
+            margin: 30px auto;
+            display: none;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .special-photo {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border: 5px solid #ff4081;
+            margin: 20px auto;
+            display: block;
+        }
+        
+        .photo-frame {
+            position: relative;
+            padding: 15px;
+            background: linear-gradient(45deg, #ff6b9d, #ff8fab);
+            border-radius: 20px;
+            display: inline-block;
+            margin: 20px 0;
+        }
+        
+        .photo-caption {
+            font-size: 1.2rem;
+            color: #d32f2f;
+            margin-top: 15px;
+            font-style: italic;
+            font-weight: bold;
+        }
+        
+        .special-message {
+            font-size: 1.8rem;
+            color: #ff4081;
+            margin: 25px 0;
+            padding: 20px;
+            background-color: rgba(255, 235, 238, 0.9);
+            border-radius: 15px;
+            border: 3px dashed #ff4081;
+            font-weight: bold;
+            display: none;
+            position: relative;
+            z-index: 1;
+            animation: highlight 3s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes highlight {
+            0% { 
+                transform: scale(1);
+                background-color: rgba(255, 235, 238, 0.9);
+            }
+            100% { 
+                transform: scale(1.02);
+                background-color: rgba(255, 192, 203, 0.9);
+            }
+        }
+        
+        .hearts-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .heart-emoji {
+            font-size: 2.5rem;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .preciosa-highlight {
+            color: #ff4081;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        
+        .special-name {
+            color: #d32f2f;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .question { font-size: 1.5rem; }
+            .btn { padding: 15px 30px; font-size: 1.3rem; }
+            .container { padding: 30px 20px; }
+            .special-message { font-size: 1.5rem; }
+        }
+        
+        @media (max-width: 480px) {
+            h1 { font-size: 1.8rem; }
+            .message { font-size: 1.1rem; }
+            .question { font-size: 1.3rem; }
+            .buttons-container { flex-direction: column; align-items: center; gap: 20px; }
+            .btn { width: 90%; }
+            .special-photo { max-width: 300px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="heart-decoration heart-1">❤️</div>
+        <div class="heart-decoration heart-2">💖</div>
+        <div class="heart-decoration heart-3">💕</div>
+        <div class="heart-decoration heart-4">💗</div>
+        
+        <h1>Un San Valentín Especial</h1>
+        
+        <div class="name-display">Para mi preciosa: <span class="special-name">Aryam Neiel</span> ❤️</div>
+        
+        <div class="message">
+            Hola <span class="preciosa-highlight">preciosa</span>, hay algo muy especial que quería decirte hoy.<br>
+            Desde que llegaste a mi vida, cada día es más brillante y significativo.<br>
+            Tu presencia ilumina todo a tu alrededor de una manera única.
+        </div>
+        
+        <div class="question"><span class="preciosa-highlight">Preciosa</span>, ¿me encantaría que podas ser mi San Valentín?</div>
+        
+        <div class="buttons-container">
+            <button class="btn" id="yesBtn">¡SÍ!</button>
+            <button class="btn" id="noBtn">No</button>
+        </div>
+        
+        <div class="response-message" id="responseMessage"></div>
+        
+        <div class="counter" id="counter">Intentos de convencerte: <span id="count">0</span></div>
+        
+        <div class="final-message" id="finalMessage"></div>
+        
+         <div class="photo-container" id="photoContainer">
+            <div class="photo-frame">
+               <img src="https://lh3.googleusercontent.com/d/1ipVGlC2OU0czxct6FDm6aEUzF4se8dxU" 
+                    alt="Nuestra foto especial" 
+                    class="special-photo">
+                <div class="photo-caption">Cada vez que te veo sonreír se iluminan mis ojos ❤️</div>
+            </div>
+        </div>
+        
+        <div class="special-message" id="specialMessage">
+            ¡A seguir creando muchos más recuerdos juntos!
+        </div>
+        
+        <div class="hearts-container" id="heartsContainer"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const responseMessage = document.getElementById('responseMessage');
+            const question = document.getElementById('question');
+            const countElement = document.getElementById('count');
+            const finalMessage = document.getElementById('finalMessage');
+            const heartsContainer = document.getElementById('heartsContainer');
+            const photoContainer = document.getElementById('photoContainer');
+            const specialMessage = document.getElementById('specialMessage');
+            
+            let noCount = 0;
+            let yesSize = 1;
+            const messages = [
+                "¿Estás segura, preciosa?",
+                "¿Realmente segura, preciosa?",
+                "¡Piénsalo de nuevo, preciosa!",
+                "Vamos, dame una oportunidad, preciosa",
+                "Te prometo que será especial, preciosa",
+                "No te arrepentirás, preciosa",
+                "Por favor, reconsidera, preciosa",
+                "¡Será un bonito San Valentín, preciosa!",
+                "Mi corazón está en tus manos, preciosa",
+                "Una última oportunidad, preciosa"
+            ];
+            
+            function createHearts(count) {
+                heartsContainer.innerHTML = '';
+                const heartEmojis = ['❤️', '💖', '💕', '💗', '💓', '💞', '💘', '💝'];
+                
+                for (let i = 0; i < count; i++) {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart-emoji';
+                    heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                    heart.style.animationDelay = `${i * 0.2}s`;
+                    heartsContainer.appendChild(heart);
+                }
+            }
+            
+            // Acción cuando se hace clic en "Sí"
+            yesBtn.addEventListener('click', function() {
+                responseMessage.style.display = 'none';
+                finalMessage.innerHTML = `¡Te quiero mucho! <span class="preciosa-highlight">Preciosa</span>, has hecho mi día completo. <br><br> <span class="special-name">Aryam Neiel</span>, aceptar ser mi San Valentín es el mejor regalo que podría recibir. <br><br> ¡Cada día es especial y lindo con vos, Feliz San Valentín ! 💖`;
+                finalMessage.style.display = 'block';
+                
+                // Mostrar la foto especial
+                photoContainer.style.display = 'block';
+                
+                // Mostrar el mensaje especial
+                specialMessage.style.display = 'block';
+                
+                // Crear muchos corazones
+                createHearts(30);
+                
+                // Ocultar botones y contador
+                document.querySelector('.buttons-container').style.display = 'none';
+                document.getElementById('counter').style.display = 'none';
+                question.style.display = 'none';
+                
+                // Cambiar el título
+                document.querySelector('h1').textContent = '¡FELIZ SAN VALENTÍN, PRECIOSA!';
+                
+                // Agregar mensaje adicional después de 3 segundos
+                setTimeout(() => {
+                    const extraMessage = document.createElement('div');
+                    extraMessage.style.fontSize = '1.5rem';
+                    extraMessage.style.color = '#ff4081';
+                    extraMessage.style.marginTop = '20px';
+                    extraMessage.style.padding = '15px';
+                    extraMessage.style.backgroundColor = 'rgba(255, 235, 238, 0.8)';
+                    extraMessage.style.borderRadius = '10px';
+                    extraMessage.innerHTML = 'Gracias por decir que sí, <span class="preciosa-highlight">preciosa</span>. Sos demasiado especial para mi.';
+                    document.querySelector('.container').appendChild(extraMessage);
+                }, 3000);
+            });
+            
+            // Acción cuando se hace clic en "No"
+            noBtn.addEventListener('click', function() {
+                noCount++;
+                countElement.textContent = noCount;
+                
+                // Mostrar mensaje persuasivo
+                if (noCount <= messages.length) {
+                    responseMessage.innerHTML = messages[noCount - 1];
+                } else {
+                    responseMessage.innerHTML = "¡Voy a seguir insistiendo hasta que digas que sí, <span class='preciosa-highlight'>preciosa</span>!";
+                }
+                responseMessage.style.display = 'block';
+                
+                // Aumentar tamaño del botón "Sí"
+                yesSize += 0.3;
+                yesBtn.style.transform = `scale(${yesSize})`;
+                
+                // Mover el botón "No" a una posición aleatoria
+                const container = document.querySelector('.container');
+                const containerRect = container.getBoundingClientRect();
+                const buttonRect = noBtn.getBoundingClientRect();
+                
+                const maxX = containerRect.width - buttonRect.width - 40;
+                const maxY = containerRect.height - buttonRect.height - 100;
+                
+                const randomX = Math.floor(Math.random() * maxX);
+                const randomY = Math.floor(Math.random() * maxY);
+                
+                noBtn.style.position = 'absolute';
+                noBtn.style.left = `${randomX}px`;
+                noBtn.style.top = `${randomY}px`;
+                
+                // Crear algunos corazones
+                if (noCount % 2 === 0) {
+                    createHearts(5);
+                }
+            });
+            
+            // Inicializar con algunos corazones
+            createHearts(8);
+            
+            // Mensaje especial inicial
+            setTimeout(() => {
+                const specialMessage = document.createElement('div');
+                specialMessage.style.fontSize = '1.2rem';
+                specialMessage.style.color = '#ff4081';
+                specialMessage.style.marginTop = '10px';
+                specialMessage.style.fontStyle = 'italic';
+                specialMessage.innerHTML = "<span class='special-name'>Aryam Neiel</span>, cada momento contigo es un tesoro que guardo en mi corazón, quiero seguir creando momentos memorables junto a vos.";
+                document.querySelector('.message').appendChild(specialMessage);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
